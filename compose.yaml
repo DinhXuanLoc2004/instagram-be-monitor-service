@@ -1,0 +1,16 @@
+services:
+  monitor-service:
+    container_name: monitor-service
+    image: monitor-service:${TAG_IMAGE}
+    build:
+      context: ./
+      dockerfile: Dockerfile.dev
+    develop:
+      watch:
+        - path: ./src
+          action: sync
+          target: /app/src
+        - path: ./pom.xml
+          action: rebuild
+    ports:
+      - 8500:8500
