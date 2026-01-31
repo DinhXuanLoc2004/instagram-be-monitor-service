@@ -1,8 +1,19 @@
+server:
+  port: 8500
+  servlet:
+    context-path: /
+
+# actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
 spring:
   application:
     name: monitor-service
-  config:
-    import: optional:configserver:http://config-server:8001
-  cloud:
-    config:
-      fail-fast: true
+
